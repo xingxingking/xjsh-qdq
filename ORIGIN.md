@@ -12,3 +12,6 @@ Checks/build logs: work/reports/asta12-no-resource-links-20261211.
 Deliverable: delivery/launcher-asta12-no-links/幻想神域登录器.exe.
 
 2026-12-11: Restored the original ApplyXigncodeBypassIfMatched helper verbatim. It remains uncalled by ASTA12 in-place startup; the original game.bin is not patched.
+
+2026-12-11 extracted-source correction: restored the documented ASTA12 in-place preparer in qdq/xjsh-qdq-main; the extracted copy had retained the upstream junction-based startup. Verified client configuration backups now use LocalApplicationData/HxsyLauncher/client-backups instead of a fixed Z: path. Resource links and game.bin patching are not invoked by startup.
+2026-12-11 user-requested change: removed the fixed game.bin SHA-256/version gate and fixed client hash metadata. File existence is still checked; hashes used to identify backups do not restrict the selected client.

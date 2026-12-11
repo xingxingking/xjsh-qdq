@@ -13,7 +13,6 @@ internal sealed class ClientPreparationException(string message) : Exception(mes
 // used in place; only SDK/connection files are installed, with verified backups.
 internal static class ClientRuntimePreparer
 {
-    private const string ClientSha = "1c7af17d386ab3a50db1c8bbbdc047c5fe55449a9493954ed5a3216c691d1143";
     private const string BridgeResourceName = "HxsyLauncher.XLSDKWinLibR.dll";
 
     public static async Task<(Process Process, string RuntimeDir)> PrepareAndLaunchAsync(
@@ -27,9 +26,6 @@ internal static class ClientRuntimePreparer
             throw new ClientPreparationException("所选客户端目录中缺少 game.bin。");
         if (source.Any(c => c > 127) || source.Length >= 220)
             throw new ClientPreparationException("ASTA12 SDK 需要较短的英文客户端路径，请重新选择客户端目录。");
-        using var gameLock = new FileStream(game, FileMode.Open, FileAccess.Read, FileShare.Read);
-        if (Hash(gameLock) != ClientSha)
-            throw new ClientPreparationException("请选择 ASTA 12.0.2.91 客户端目录。");
         EnsureNotRunning(game);
 
         using var resource = Assembly.GetExecutingAssembly().GetManifestResourceStream(BridgeResourceName)
@@ -38,7 +34,9 @@ internal static class ClientRuntimePreparer
         resource.CopyTo(bridge);
         var bridgeBytes = bridge.ToArray();
         var sourceKey = Hash(Encoding.UTF8.GetBytes(source.ToUpperInvariant()))[..12];
-        var backupRoot = Path.Combine(@"Z:\xjshre\work\client-backups", "asta12-" + sourceKey);
+        var backupRoot = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "HxsyLauncher", "client-backups", "asta12-" + sourceKey);
         Directory.CreateDirectory(backupRoot);
         using var preparationLock = new FileStream(Path.Combine(backupRoot, "prepare.lock"),
             FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None);
@@ -100,7 +98,7 @@ internal static class ClientRuntimePreparer
             $"[Connect]\r\nStream01={endpoint}\r\nStream02={endpoint}\r\nStream03={endpoint}\r\nStream04={endpoint}\r\n"));
         Install("impact-local.ini", Encoding.ASCII.GetBytes($"[Local]\r\nAccount={account}\r\nRuntime={source}\r\n"));
         var meta = new { source, runtime = source, bridgeSha256 = Hash(bridgeBytes), endpoint,
-            clientSha256 = ClientSha, resourceMode = "in-place", executableModified = false };
+            resourceMode = "in-place", executableModified = false };
         Install("local-client.json", Encoding.UTF8.GetBytes(
             JsonSerializer.Serialize(meta, new JsonSerializerOptions { WriteIndented = true })));
         File.WriteAllText(Path.Combine(backupRoot, "latest.json"),

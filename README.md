@@ -4,7 +4,7 @@
 
 ## 当前行为
 
-- 使用 ASTA 12.0.2.91 客户端；游戏本体和资源不包含在仓库中。
+- 启动前检查 `game.bin` 是否存在，不校验客户端固定哈希或版本；SDK 按 ASTA12 接口适配。游戏本体和资源不包含在仓库中。
 - 在选定的客户端目录直接启动，不创建资源链接、不复制资源目录。
 - 安装 SDK 和连接配置前备份原文件；账号密码由原版 DPAPI 配置流程处理，登录票据仅通过子进程环境传递。
 - 原版 `ApplyXigncodeBypassIfMatched` 函数保留在源码中，当前启动流程没有调用它。
@@ -22,7 +22,7 @@ dotnet publish HxsyLauncher.csproj -c Release -r win-x64 --self-contained true -
 
 生成文件为 `publish/幻想神域登录器.exe`。如果工具不在 PATH 中，使用其完整路径执行。生成的 DLL、符号、构建目录和 EXE 不提交到版本库。
 
-`ClientRuntimePreparer.cs` 当前将客户端配置备份保存在 `Z:\xjshre\work\client-backups`，在其他计算机使用时应调整该备份目录。
+`ClientRuntimePreparer.cs` 将客户端配置备份保存在 `%LocalAppData%\HxsyLauncher\client-backups\asta12-<客户端路径哈希>`，覆盖前校验原文件备份。映射网络盘和带空格的英文客户端路径可直接使用，无需创建资源目录链接。
 
 ## 来源和许可
 
