@@ -155,4 +155,3 @@ static void HudScheduleInitialization(void)
     hp_hud_timer = SetTimer(NULL, 0, 100, HudInitialize);
     if (!hp_hud_timer) HudLog("UI timer could not be installed; skipped");
 }
-
