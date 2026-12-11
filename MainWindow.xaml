@@ -1,0 +1,353 @@
+<Window x:Class="HxsyLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="幻想神域 · 源神启动登录器"
+        Width="1092" Height="666"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanMinimize"
+        Icon="pack://application:,,,/Assets/app_icon.png"
+        FontFamily="Microsoft YaHei UI">
+
+    <Grid Margin="14">
+        <!-- Outer drop shadow frame -->
+        <Border x:Name="OuterShell" CornerRadius="16" Background="#071122"
+                BorderBrush="{StaticResource GoldBorderBrush}" BorderThickness="1.5">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="22" ShadowDepth="4" Opacity="0.72"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.Clip>
+                    <RectangleGeometry Rect="0,0,1061,635" RadiusX="15" RadiusY="15"/>
+                </Grid.Clip>
+
+                <!-- 1. Full-Bleed Official Aura Kingdom HD Wallpapers (Cross-Fade Pair) -->
+                <Image x:Name="BgImageA" Source="pack://application:,,,/Assets/bg_01_skandia.jpg"
+                       Stretch="UniformToFill" Opacity="1" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <Image x:Name="BgImageB" Source="pack://application:,,,/Assets/bg_02_navea.jpg"
+                       Stretch="UniformToFill" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality"/>
+
+                <!-- 2. Atmospheric Scrim: keeps left hero bright, deepens right login zone & top/bottom edges -->
+                <Border IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                            <GradientStop Color="#22071428" Offset="0.0"/>
+                            <GradientStop Color="#3808162B" Offset="0.48"/>
+                            <GradientStop Color="#CC071326" Offset="0.65"/>
+                            <GradientStop Color="#EC071326" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <Border IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                            <GradientStop Color="#88061124" Offset="0.0"/>
+                            <GradientStop Color="#00061124" Offset="0.16"/>
+                            <GradientStop Color="#00061124" Offset="0.72"/>
+                            <GradientStop Color="#C4061124" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+
+                <!-- 3. Animated Celestial Starlight Motes -->
+                <Canvas x:Name="StarlightCanvas" IsHitTestVisible="False" ClipToBounds="True"/>
+
+                <!-- 4. Subtle Celestial Art-Nouveau Corner Filigree -->
+                <Canvas IsHitTestVisible="False">
+                    <!-- Top-left corner gold ornament (frames hero area below title bar) -->
+                    <Path Data="M 14,78 L 14,56 L 36,56 M 20,72 L 20,62 L 30,62"
+                          Stroke="#99F3D98B" StrokeThickness="1.3"/>
+                    <!-- Bottom-left corner gold ornament (frames outer corner cleanly) -->
+                    <Path Data="M 10,605 L 10,625 L 30,625"
+                          Stroke="#99F3D98B" StrokeThickness="1.3"/>
+                </Canvas>
+
+                <!-- 5. Main Layout Grid -->
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="46"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Top Draggable Title Bar -->
+                    <Border Grid.Row="0" Background="#48061022"
+                            BorderBrush="#28E8C973" BorderThickness="0,0,0,1"
+                            MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                        <Grid Margin="18,0,12,0">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="pack://application:,,,/Assets/app_icon.png"
+                                       Width="22" Height="22" Margin="0,0,10,0"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
+                                <TextBlock Text="幻想神域 · 源神启动" FontSize="13.5" FontWeight="Bold"
+                                           Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+                                <Border Background="#335BD8FF" BorderBrush="#7779D9FF" BorderThickness="1"
+                                        CornerRadius="10" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="IMPACT 18.0.1.62" FontSize="10.5" FontWeight="SemiBold"
+                                               Foreground="#C8F0FF"/>
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <Button x:Name="BtnToggleLogTop" Content="运行日志" Style="{StaticResource AuraSecondaryButtonStyle}"
+                                        Height="27" Padding="10,2" Margin="0,0,8,0" Click="BtnToggleLog_Click"/>
+                                <Button Content="—" Style="{StaticResource ChromeButtonStyle}" Click="BtnMinimize_Click" ToolTip="最小化"/>
+                                <Button Content="✕" Style="{StaticResource CloseChromeButtonStyle}" Click="BtnClose_Click" ToolTip="关闭"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Content Area: Left Hero Showcase + Right Celestial Glass Login Card -->
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="404"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- LEFT HERO SHOWCASE -->
+                        <Grid Grid.Column="0" Margin="26,20,18,22">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Official Transparent Aura Kingdom Logo -->
+                            <StackPanel Grid.Row="0" HorizontalAlignment="Left" Margin="2,6,0,0">
+                                <Image Source="pack://application:,,,/Assets/title_logo.png"
+                                       Width="310" Stretch="Uniform" HorizontalAlignment="Left"
+                                       RenderOptions.BitmapScalingMode="HighQuality">
+                                    <Image.Effect>
+                                        <DropShadowEffect Color="#143A75" BlurRadius="18" ShadowDepth="2" Opacity="0.88"/>
+                                    </Image.Effect>
+                                </Image>
+                                <StackPanel Orientation="Horizontal" Margin="8,4,0,0">
+                                    <Border Width="26" Height="2" Background="{StaticResource GoldBright}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock Text="启源之章 · 五服务独立高并发架构" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="#EEF6FF">
+                                        <TextBlock.Effect>
+                                            <DropShadowEffect Color="#000000" BlurRadius="8" ShadowDepth="1" Opacity="0.9"/>
+                                        </TextBlock.Effect>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Collapsible Log Drawer Overlay (Hidden by default) -->
+                            <Border x:Name="LogDrawer" Grid.Row="1" Visibility="Collapsed"
+                                    VerticalAlignment="Bottom" Height="240" Margin="0,12,0,12"
+                                    Background="#E6081428" BorderBrush="#88CFA956" BorderThickness="1" CornerRadius="12" Padding="12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="28"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid Grid.Row="0">
+                                        <TextBlock Text="✦ 启源运行记录" Foreground="{StaticResource GoldBright}"
+                                                   FontSize="12.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                            <Button Content="打开运行目录" Style="{StaticResource AuraLinkButtonStyle}" Margin="0,0,12,0" Click="BtnOpenRuntime_Click"/>
+                                            <Button Content="清空" Style="{StaticResource AuraLinkButtonStyle}" Foreground="#A7BDD9" Margin="0,0,12,0" Click="BtnClearLog_Click"/>
+                                            <Button Content="收起" Style="{StaticResource AuraLinkButtonStyle}" Foreground="#5BD8FF" Click="BtnToggleLog_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <TextBox x:Name="TxtLog" Grid.Row="1" IsReadOnly="True" TextWrapping="Wrap"
+                                             VerticalScrollBarVisibility="Auto" AcceptsReturn="True"
+                                             Background="#80040B18" Foreground="#CFE4FF"
+                                             BorderBrush="#336BA0D6" BorderThickness="1"
+                                             FontFamily="Consolas, Microsoft YaHei UI" FontSize="11.5" Padding="8"/>
+                                </Grid>
+                            </Border>
+
+                            <!-- Bottom-Left Server Status & Wallpaper Switcher -->
+                            <Border Grid.Row="2" Background="#B8071428" BorderBrush="#66CFA956" BorderThickness="1"
+                                    CornerRadius="12" Padding="16,12">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0" Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="#F5C044" Margin="0,0,8,0">
+                                                <Ellipse.Effect>
+                                                    <DropShadowEffect x:Name="StatusDotGlow" Color="#F5C044" BlurRadius="8" ShadowDepth="0" Opacity="0.9"/>
+                                                </Ellipse.Effect>
+                                            </Ellipse>
+                                            <TextBlock x:Name="TxtServerStatus" Text="正在检测服务器状态…"
+                                                       Foreground="{StaticResource TextPrimary}" FontSize="12.5" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                        <Button x:Name="BtnRefreshStatus" Content="↻ 刷新状态" HorizontalAlignment="Right"
+                                                Style="{StaticResource AuraLinkButtonStyle}" Foreground="#82DFFF"
+                                                Click="BtnRefreshStatus_Click"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="1">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <RadioButton x:Name="Scene0" Content="斯坎地渔港" GroupName="Scene" IsChecked="True" Style="{StaticResource ScenePillStyle}" Tag="0" Checked="ScenePill_Checked"/>
+                                            <RadioButton x:Name="Scene1" Content="圣城纳维亚" GroupName="Scene" Style="{StaticResource ScenePillStyle}" Tag="1" Checked="ScenePill_Checked"/>
+                                            <RadioButton x:Name="Scene2" Content="源神启航" GroupName="Scene" Style="{StaticResource ScenePillStyle}" Tag="2" Checked="ScenePill_Checked"/>
+                                            <RadioButton x:Name="Scene3" Content="源神幻境" GroupName="Scene" Style="{StaticResource ScenePillStyle}" Tag="3" Checked="ScenePill_Checked"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="TxtSceneQuote" Text="乘风启航，与源神缔结永恒契约"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   Foreground="#9AB8D8" FontSize="11.5" FontStyle="Italic"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+
+                        <!-- RIGHT CELESTIAL GLASS LOGIN / REGISTER CARD -->
+                        <Border Grid.Column="1" Margin="4,16,20,20"
+                                Background="{StaticResource PanelGlass}"
+                                BorderBrush="#88E0BF6C" BorderThickness="1.2"
+                                CornerRadius="14" Padding="22,18,22,16">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- Card Header with Golden Star Divider -->
+                                <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                                    <Grid>
+                                        <TextBlock Text="启源使者通行证" FontSize="18" FontWeight="Bold"
+                                                   Foreground="{StaticResource TextPrimary}"/>
+                                        <TextBlock Text="✦ AURA PASS" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                   FontSize="10.5" FontWeight="Bold" Foreground="{StaticResource GoldBright}"/>
+                                    </Grid>
+                                    <Border Height="1.5" Margin="0,8,0,0">
+                                        <Border.Background>
+                                            <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                                <GradientStop Color="#FFE8C973" Offset="0"/>
+                                                <GradientStop Color="#885BD8FF" Offset="0.55"/>
+                                                <GradientStop Color="#005BD8FF" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.Background>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Server Preset Selector -->
+                                <StackPanel Grid.Row="1" Margin="0,0,0,12">
+                                    <TextBlock Text="选择服务器大区" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,5"/>
+                                    <ComboBox x:Name="CmbServer" Style="{StaticResource AuraComboBoxStyle}"
+                                              SelectionChanged="CmbServer_SelectionChanged">
+                                        <ComboBoxItem Content="✦ 启源正式服" Tag="official"/>
+                                        <ComboBoxItem Content="◇ 本地测试服" Tag="local"/>
+                                    </ComboBox>
+                                </StackPanel>
+
+                                <!-- Mode Tabs: Login / Register -->
+                                <Border Grid.Row="2" Background="#80050E1E" BorderBrush="#3A7BA6D6" BorderThickness="1"
+                                        CornerRadius="9" Padding="3" Margin="0,0,0,14">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <RadioButton x:Name="TabLogin" Grid.Column="0" Content="账号登录" GroupName="AuthTab"
+                                                     IsChecked="True" Style="{StaticResource AuraTabRadioStyle}" Checked="AuthTab_Changed"/>
+                                        <RadioButton x:Name="TabRegister" Grid.Column="1" Content="注册启源账号" GroupName="AuthTab"
+                                                     Style="{StaticResource AuraTabRadioStyle}" Checked="AuthTab_Changed"/>
+                                    </Grid>
+                                </Border>
+
+                                <!-- LOGIN FORM PANEL -->
+                                <StackPanel x:Name="PanelLogin" Grid.Row="3">
+                                    <TextBlock Text="启源账号" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,5"/>
+                                    <TextBox x:Name="TxtAccount" Style="{StaticResource AuraTextBoxStyle}" Height="38" MaxLength="32"
+                                             Margin="0,0,0,12" TextChanged="TxtAccount_TextChanged"/>
+
+                                    <TextBlock Text="通行密码" FontSize="12" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,5"/>
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="56"/>
+                                        </Grid.ColumnDefinitions>
+                                        <PasswordBox x:Name="PwdLogin" Grid.Column="0" Style="{StaticResource AuraPasswordBoxStyle}"
+                                                     Height="38" MaxLength="128" KeyDown="LoginInput_KeyDown"/>
+                                        <TextBox x:Name="TxtLoginPasswordPlain" Grid.Column="0" Style="{StaticResource AuraTextBoxStyle}"
+                                                 Height="38" MaxLength="128" Visibility="Collapsed" KeyDown="LoginInput_KeyDown"/>
+                                        <Button x:Name="BtnTogglePwd" Grid.Column="1" Content="显示"
+                                                Style="{StaticResource AuraSecondaryButtonStyle}"
+                                                Height="38" Margin="6,0,0,0" Click="BtnTogglePwd_Click"/>
+                                    </Grid>
+
+                                    <Grid Margin="2,0,2,16">
+                                        <CheckBox x:Name="ChkRemember" Content="记住密码（本机加密）"
+                                                  Style="{StaticResource AuraCheckBoxStyle}" VerticalAlignment="Center"
+                                                  Unchecked="ChkRemember_Unchecked"/>
+                                        <Button Content="没有账号？去注册" HorizontalAlignment="Right"
+                                                Style="{StaticResource AuraLinkButtonStyle}" Click="BtnSwitchToRegister_Click"/>
+                                    </Grid>
+
+                                    <Button x:Name="BtnLaunch" Content="✦  进入幻想神域  ✦"
+                                            Style="{StaticResource AuraPrimaryButtonStyle}"
+                                            Click="BtnLaunch_Click"/>
+                                </StackPanel>
+
+                                <!-- REGISTER FORM PANEL -->
+                                <StackPanel x:Name="PanelRegister" Grid.Row="3" Visibility="Collapsed">
+                                    <TextBlock Text="启源账号（1–32 位字母或数字）" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,4"/>
+                                    <TextBox x:Name="TxtRegAccount" Style="{StaticResource AuraTextBoxStyle}" Height="36" MaxLength="32" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="设置密码（8–128 位字符）" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,4"/>
+                                    <PasswordBox x:Name="PwdReg" Style="{StaticResource AuraPasswordBoxStyle}" Height="36" MaxLength="128" Margin="0,0,0,10"/>
+
+                                    <TextBlock Text="确认密码" FontSize="11.5" Foreground="{StaticResource TextSecondary}" Margin="2,0,0,4"/>
+                                    <PasswordBox x:Name="PwdRegConfirm" Style="{StaticResource AuraPasswordBoxStyle}" Height="36" MaxLength="128" Margin="0,0,0,14"/>
+
+                                    <Button x:Name="BtnRegister" Content="✦  创建启源账号  ✦"
+                                            Style="{StaticResource AuraGoldButtonStyle}"
+                                            Click="BtnRegister_Click"/>
+                                </StackPanel>
+
+                                <!-- Client Directory Picker -->
+                                <Border Grid.Row="4" Background="#66050E1E" BorderBrush="#337CA8D6" BorderThickness="1"
+                                        CornerRadius="9" Padding="10,8" Margin="0,10,0,8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,5">
+                                            <TextBlock Text="游戏客户端目录" FontSize="11.5" Foreground="{StaticResource TextSecondary}"/>
+                                            <TextBlock x:Name="TxtClientValid" Text="✔ 已检测到 game.bin" HorizontalAlignment="Right"
+                                                       FontSize="11" Foreground="#49E5A5"/>
+                                        </Grid>
+                                        <Grid Grid.Row="1">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="60"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox x:Name="TxtClientPath" Grid.Column="0" Style="{StaticResource AuraTextBoxStyle}"
+                                                     Height="30" Padding="8,4" FontSize="11.5"
+                                                     TextChanged="TxtClientPath_TextChanged"/>
+                                            <Button x:Name="BtnBrowse" Grid.Column="1" Content="选择"
+                                                    Style="{StaticResource AuraSecondaryButtonStyle}"
+                                                    Height="30" Margin="6,0,0,0" Click="BtnBrowse_Click"/>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Bottom Activity Feedback & Progress -->
+                                <StackPanel Grid.Row="5">
+                                    <TextBlock x:Name="TxtActivity" Text="准备就绪，填写启源账号即可启航。"
+                                               FontSize="11.5" Foreground="#9DC0E2" TextTrimming="CharacterEllipsis" Margin="2,0,2,5"/>
+                                    <ProgressBar x:Name="BusyBar" Height="3" IsIndeterminate="True" Visibility="Hidden"
+                                                 Background="#22FFFFFF" Foreground="{StaticResource AzureGlow}" BorderThickness="0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

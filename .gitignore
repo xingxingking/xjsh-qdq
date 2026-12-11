@@ -1,0 +1,26 @@
+# Build output and generated native bridge
+bin/
+obj/
+publish/
+build/
+work/
+Assets/XLSDKWinLibR.dll
+Assets/XLSDKWinLibR.pdb
+Assets/local_platform.lib
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# Local IDE state, configuration, credentials and logs
+.vs/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+config.json
+*.dpapi
+*.log
+*.bak
+*.tmp

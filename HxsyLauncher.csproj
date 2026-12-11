@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>幻想神域登录器</AssemblyName>
+    <RootNamespace>HxsyLauncher</RootNamespace>
+    <ApplicationIcon>Assets\app_icon.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>幻想神域 · 源神启动登录器</Product>
+    <Description>Aura Kingdom Impact Custom Game Launcher</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\title_logo.png" />
+    <Resource Include="Assets\app_icon.png" />
+    <Resource Include="Assets\bg_01_skandia.jpg" />
+    <Resource Include="Assets\bg_02_navea.jpg" />
+    <Resource Include="Assets\bg_03_impact.jpg" />
+    <Resource Include="Assets\bg_04_eidolon.jpg" />
+    <EmbeddedResource Include="Assets\XLSDKWinLibR.dll" LogicalName="HxsyLauncher.XLSDKWinLibR.dll" />
+  </ItemGroup>
+</Project>
